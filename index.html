@@ -267,6 +267,9 @@ footer a.mail-foot{color:var(--gold-2)}
 .tw table{width:100%;border-collapse:collapse;font-size:.88rem}.tw th,.tw td{padding:10px 14px;border-bottom:1px solid var(--line);white-space:nowrap;text-align:start}
 .tw th{color:var(--muted);font-size:.75rem}.tw tr:last-child td{border-bottom:0}
 .pill{display:inline-block;border-radius:999px;padding:1px 10px;font-size:.75rem;font-weight:700;background:var(--sand-2);color:var(--muted)}
+.tw td.long{white-space:normal;min-width:240px;max-width:360px;font-size:.82rem;color:var(--ink);line-height:1.45}
+.tw td.mono{direction:ltr;font-variant-numeric:tabular-nums}
+.tw td .clip{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .pill.g{background:#D6F2E2;color:#14804A}.pill.r{background:#FBDCDC;color:#B32525}.pill.y{background:#FDEBC6;color:#8A5200}
 @media (max-width:980px){.console{grid-template-columns:1fr}.cpanel{min-height:560px}}
 
@@ -531,8 +534,8 @@ const T = {
     langBtn:'English', topicPrefix:'الموضوع'
   }
 };
-Object.assign(T.en, {liveTag:'Live support', liveTitle:'Chat or send a ticket', liveLead:'Everything you send runs through our n8n workflow. Watch it happen on the right.', tabChat:'Live chat', tabForm:'Ticket form', execTitle:'⚙️ n8n execution', tTitle:'📊 Latest tickets', kl:'Tickets|Open|Closed|Auto replies|Human|Senior', th:'Ticket|Created|Channel|Category|Urgency|Sentiment|Handling|Status|SLA', yes:'Yes ✅', no:'No ❌', moreYes:'Yes, I have another question', moreNo:'No, thanks', noTickets:'No tickets yet', mailLink:'Prefer email? Write to us', askAway:'Sure, please ask away.', bye:'Thank you for contacting Rahhal Travel. Have a great trip! ✈️', byeIdle:'We have not heard from you for a while, so this chat is now closed. Thank you for contacting Rahhal Travel! ✈️ Type a new message any time.', retry:'Retry', mailSubject:'Support request'});
-Object.assign(T.ar, {liveTag:'دعم مباشر', liveTitle:'كلمنا في الشات أو ابعت تذكرة', liveLead:'كل رسالة بتعدي على الـ workflow بتاعنا في n8n. شوف اللي بيحصل على الشمال.', tabChat:'محادثة مباشرة', tabForm:'فورم التذكرة', execTitle:'⚙️ تنفيذ n8n', tTitle:'📊 آخر التذاكر', kl:'التذاكر|مفتوحة|مقفولة|ردود تلقائية|فريق الدعم|سينيور', th:'التذكرة|الوقت|القناة|التصنيف|الاستعجال|الشعور|المعالجة|الحالة|SLA', yes:'أيوه ✅', no:'لأ ❌', moreYes:'أيوه، عندي سؤال تاني', moreNo:'لأ، شكراً', noTickets:'مفيش تذاكر لسه', mailLink:'تحب تراسلنا بالإيميل؟ ابعتلنا', askAway:'أكيد، اتفضل اسأل.', bye:'شكراً لتواصلك مع رحّال. رحلة سعيدة! ✈️', byeIdle:'مسمعناش منك من شوية، فقفلنا المحادثة دي. شكراً لتواصلك مع رحّال! ✈️ تقدر تكتب رسالة جديدة في أي وقت.', retry:'حاول تاني', mailSubject:'طلب دعم'});
+Object.assign(T.en, {liveTag:'Live support', liveTitle:'Chat or send a ticket', liveLead:'Everything you send runs through our n8n workflow. Watch it happen on the right.', tabChat:'Live chat', tabForm:'Ticket form', execTitle:'⚙️ n8n execution', tTitle:'📊 Latest tickets', kl:'Tickets|Open|Closed|Auto replies|Human|Senior', th:'Ticket|Created|Channel|Customer|Question|Category|Urgency|Sentiment|Language|Confidence|FAQ match|Handling|Status|Why a human|Why open|SLA deadline|SLA alert|First response|Reply', yes:'Yes ✅', no:'No ❌', moreYes:'Yes, I have another question', moreNo:'No, thanks', noTickets:'No tickets yet', mailLink:'Prefer email? Write to us', askAway:'Sure, please ask away.', bye:'Thank you for contacting Rahhal Travel. Have a great trip! ✈️', byeIdle:'We have not heard from you for a while, so this chat is now closed. Thank you for contacting Rahhal Travel! ✈️ Type a new message any time.', retry:'Retry', mailSubject:'Support request'});
+Object.assign(T.ar, {liveTag:'دعم مباشر', liveTitle:'كلمنا في الشات أو ابعت تذكرة', liveLead:'كل رسالة بتعدي على الـ workflow بتاعنا في n8n. شوف اللي بيحصل على الشمال.', tabChat:'محادثة مباشرة', tabForm:'فورم التذكرة', execTitle:'⚙️ تنفيذ n8n', tTitle:'📊 آخر التذاكر', kl:'التذاكر|مفتوحة|مقفولة|ردود تلقائية|فريق الدعم|سينيور', th:'التذكرة|الوقت|القناة|العميل|السؤال|التصنيف|الاستعجال|الشعور|اللغة|الثقة|مطابقة الـ FAQ|المعالجة|الحالة|سبب التحويل|سبب الفتح|موعد الـ SLA|تنبيه SLA|أول رد|الرد', yes:'أيوه ✅', no:'لأ ❌', moreYes:'أيوه، عندي سؤال تاني', moreNo:'لأ، شكراً', noTickets:'مفيش تذاكر لسه', mailLink:'تحب تراسلنا بالإيميل؟ ابعتلنا', askAway:'أكيد، اتفضل اسأل.', bye:'شكراً لتواصلك مع رحّال. رحلة سعيدة! ✈️', byeIdle:'مسمعناش منك من شوية، فقفلنا المحادثة دي. شكراً لتواصلك مع رحّال! ✈️ تقدر تكتب رسالة جديدة في أي وقت.', retry:'حاول تاني', mailSubject:'طلب دعم'});
 let lang = 'en';
 try { lang = localStorage.getItem('rahhal_lang') || (navigator.language || '').startsWith('ar') && 'ar' || 'en'; } catch (e) {}
 const t = k => T[lang][k];
@@ -598,19 +601,32 @@ function setStatus(on) {
   $('#sendBtn').disabled = busy || !on; $('#chatInput').disabled = !on;
   if (!on && !busy) $('#runState').textContent = 'OFFLINE'; else if (on && $('#runState').textContent === 'OFFLINE') $('#runState').textContent = 'IDLE';
 }
-const PILL = { open: 'y', closed: 'g', angry: 'r', negative: 'y', high: 'r', medium: 'y', Senior: 'r', 'auto reply': 'g', 'chat auto': 'y' };
+const PILL = { open: 'y', closed: 'g', angry: 'r', negative: 'y', high: 'r', medium: 'y', Senior: 'r', 'auto reply': 'g', 'chat auto': 'y',
+  'Pending Review': 'y', 'Human Accepted': 'g', 'Human Edited': 'g', exact: 'g', partial: 'y', none: 'r', breached: 'r', warning: 'y' };
+// table columns: [field, kind]  kind: pill | long | time | mono | text
+const COLS = [['ticket_id', 'mono'], ['created_at', 'time'], ['channel', 'text'], ['customer', 'mono'], ['question', 'long'], ['category', 'text'],
+  ['urgency', 'pill'], ['sentiment', 'pill'], ['language', 'text'], ['confidence', 'mono'], ['kb_match', 'pill'], ['handling', 'pill'], ['status', 'pill'],
+  ['route_reason', 'long'], ['open_reason', 'text'], ['sla_deadline', 'time'], ['sla_alerted', 'pill'], ['first_response_at', 'time'], ['reply', 'long']];
+const fmtTime = v => {
+  if (!v) return '';
+  const d = new Date(String(v).replace(' | ', 'T'));
+  return isNaN(d) ? String(v) : d.toLocaleString(lang === 'ar' ? 'ar-EG' : 'en-GB', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+};
 function renderData(d) {
   const k = d.kpis || {}, labels = t('kl').split('|');
   const vals = [k.total, k.open, k.closed, k.auto, k.human, k.senior];
   $('#kpis').replaceChildren(...labels.map((l, i) => { const x = mk('div', 'kpi'); x.append(mk('b', null, vals[i] ?? 0), mk('span', null, l)); return x; }));
   const tb = mk('table'), hr = mk('tr'); t('th').split('|').forEach(x => hr.append(mk('th', null, x))); tb.append(hr);
   const rows = d.tickets || [];
-  if (!rows.length) { const tr = mk('tr'); tr.append(mk('td', null, t('noTickets'))); tb.append(tr); }
+  if (!rows.length) { const tr = mk('tr'), td = mk('td', null, t('noTickets')); td.colSpan = COLS.length; tr.append(td); tb.append(tr); }
   rows.forEach(r => {
     const tr = mk('tr');
-    [r.ticket_id, r.created_at, r.channel, r.category, r.urgency, r.sentiment, r.handling, r.status, r.sla_deadline].forEach((v, i) => {
-      const td = mk('td');
-      if ([4, 5, 6, 7].includes(i) && v) td.append(mk('span', 'pill ' + (PILL[v] || ''), v)); else td.textContent = v || '';
+    COLS.forEach(([f, kind]) => {
+      const v = r[f] ?? '', td = mk('td');
+      if (kind === 'pill' && v) td.append(mk('span', 'pill ' + (PILL[v] || ''), v));
+      else if (kind === 'long') { td.className = 'long'; td.dir = 'auto'; td.title = v; td.append(mk('span', 'clip', v)); }
+      else if (kind === 'time') { td.className = 'mono'; td.textContent = fmtTime(v); td.title = v; }
+      else { if (kind === 'mono') td.className = 'mono'; td.textContent = v; }
       tr.append(td);
     });
     tb.append(tr);
