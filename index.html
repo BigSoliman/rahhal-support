@@ -660,6 +660,9 @@ $('#newTicket').addEventListener('click', () => $('#success').classList.remove('
 /* ====================== CHAT (one ticket per question; one AI memory per chat session) ====================== */
 const body = document.body, chatBody = $('#chatBody'), chatInput = $('#chatInput'), sendBtn = $('#sendBtn'), qa = $('#qa');
 let user = null, pendingQuestion = '', lastQuestion = '', chatActive = false, idleTimer = null;
+let chatLang = null;   // language of the conversation (from the customer's last message); null = page language
+const tc = k => T[chatLang || lang][k];
+const detectLang = s => /[\u0600-\u06FF]/.test(s) ? 'ar' : /[A-Za-z]/.test(s) ? 'en' : null;
 function addMsg(type, text, meta) {
   const el = mk('div', 'msg ' + type, text); el.dir = 'auto';
   if (meta) el.append(mk('span', 'meta', meta));
@@ -675,8 +678,8 @@ const time = () => new Date().toLocaleTimeString(lang === 'ar' ? 'ar-EG' : 'en-G
 // ---- end of a conversation: thank you + new session (the AI memory starts fresh)
 function endChat(msgKey) {
   clearTimeout(idleTimer); showQA('');
-  if (msgKey) addMsg('bot', t(msgKey));
-  sessionId = newId(); lastQuestion = ''; chatActive = false;
+  if (msgKey) addMsg('bot', tc(msgKey));
+  sessionId = newId(); lastQuestion = ''; chatActive = false; chatLang = null;
 }
 function armIdle() {
   clearTimeout(idleTimer);
@@ -686,12 +689,12 @@ chatInput.addEventListener('input', armIdle);
 
 function showQA(kind) {
   qa.replaceChildren(); qa.classList.remove('show'); if (!kind) return;
-  const opts = [[t('moreYes'), 'yes'], [t('moreNo'), 'no']];
+  const opts = [[tc('moreYes'), 'yes'], [tc('moreNo'), 'no']];
   opts.forEach(([label, ans]) => {
     const b = mk('button', null, label); b.type = 'button';
     b.onclick = () => {
       showQA(''); addMsg('user', label, time());
-      if (ans === 'yes') { addMsg('bot', t('askAway')); armIdle(); chatInput.focus(); }
+      if (ans === 'yes') { addMsg('bot', tc('askAway')); armIdle(); chatInput.focus(); }
       else endChat('bye');
     };
     qa.append(b);
@@ -723,6 +726,7 @@ async function send(text) {
   if (!text || busy || !user || !online) return;
   busy = true; sendBtn.disabled = true; clearTimeout(idleTimer); showQA(''); $('.chips')?.remove();
   chatActive = true;
+  chatLang = detectLang(text) || chatLang;
   addMsg('user', text, time());
   chatInput.value = ''; chatInput.style.height = '';
   typing(true);
